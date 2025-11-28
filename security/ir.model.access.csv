@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_crm_lead_score_rule_user,crm_lead_score_rule_user,model_crm_lead_score_rule,crm_lead_rule_scoring.group_crm_lead_rule_scoring_manager,1,1,1,1
+access_crm_lead_score_action_user,crm_lead_score_action_user,model_crm_lead_score_action,crm_lead_rule_scoring.group_crm_lead_rule_scoring_manager,1,1,1,1

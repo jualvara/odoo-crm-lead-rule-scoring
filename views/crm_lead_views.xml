@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Formulario de Lead/Oportunidad -->
+    <record id="view_crm_lead_form_inherit_scoring" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit.scoring</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_recalculate_score"
+                            string="Recalcular Score"
+                            type="object"
+                            class="oe_highlight"/>
+                    <field name="score_rule" readonly="1"/>
+                    <field name="score_segment" readonly="1"/>
+                </header>
+            </xpath>
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Lead Scoring">
+                    <group>
+                        <field name="score_rule" readonly="1"/>
+                        <field name="score_segment" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Lista de Leads/Oportunidades -->
+    <record id="view_crm_lead_tree_inherit_scoring" model="ir.ui.view">
+        <field name="name">crm.lead.tree.inherit.scoring</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='probability']" position="after">
+                <field name="score_rule"/>
+                <field name="score_segment"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Kanban -->
+    <record id="view_crm_lead_kanban_inherit_scoring" model="ir.ui.view">
+        <field name="name">crm.lead.kanban.inherit.scoring</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="inside">
+                <field name="score_rule"/>
+                <field name="score_segment"/>
+            </xpath>
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <div class="o_kanban_record_subtitle">
+                    <span t-if="record.score_rule.value">
+                        Score:
+                        <span t-esc="record.score_rule.value"/>
+                        (<span t-esc="record.score_segment.value"/>)
+                    </span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Search view: filtros por segmento -->
+    <record id="view_crm_lead_filter_inherit_scoring" model="ir.ui.view">
+        <field name="name">crm.lead.filter.inherit.scoring</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_leads_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='assigned_to_me']" position="after">
+                <filter string="Leads calientes" name="score_high"
+                        domain="[('score_segment','=','high')]"/>
+                <filter string="Leads templados" name="score_medium"
+                        domain="[('score_segment','=','medium')]"/>
+                <filter string="Leads fríos" name="score_low"
+                        domain="[('score_segment','=','low')]"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

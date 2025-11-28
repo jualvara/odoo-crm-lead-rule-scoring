@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="crm_lead_score_action_action" model="ir.actions.act_window">
+        <field name="name">Acciones de Score</field>
+        <field name="res_model">crm.lead.score.action</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_crm_lead_score_action"
+              name="Acciones de Score"
+              parent="menu_crm_lead_scoring_root"
+              action="crm_lead_score_action_action"
+              groups="crm_lead_rule_scoring.group_crm_lead_rule_scoring_manager"/>
+
+    <record id="crm_lead_score_action_view_tree" model="ir.ui.view">
+        <field name="name">crm.lead.score.action.tree</field>
+        <field name="model">crm.lead.score.action</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="active"/>
+                <field name="trigger_type"/>
+                <field name="min_score"/>
+                <field name="max_score"/>
+                <field name="delta_score"/>
+                <field name="assign_team_id"/>
+                <field name="assign_user_id"/>
+                <field name="create_activity"/>
+                <field name="send_email"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="crm_lead_score_action_view_form" model="ir.ui.view">
+        <field name="name">crm.lead.score.action.form</field>
+        <field name="model">crm.lead.score.action</field>
+        <field name="arch" type="xml">
+            <form string="Acción de Score">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="active"/>
+                    </group>
+                    <notebook>
+                        <page string="Disparador">
+                            <group>
+                                <field name="trigger_type"/>
+                                <field name="min_score" invisible="trigger_type != 'on_enter_range'"/>
+                                <field name="max_score" invisible="trigger_type != 'on_enter_range'"/>
+                                <field name="delta_score" invisible="trigger_type == 'on_enter_range'"/>
+                            </group>
+                            <group string="Segmentación">
+                                <field name="apply_on"/>
+                                <field name="team_ids" widget="many2many_tags"/>
+                                <field name="stage_ids" widget="many2many_tags"/>
+                                <field name="company_ids" widget="many2many_tags"/>
+                            </group>
+                        </page>
+                        <page string="Acciones">
+                            <group string="Asignación">
+                                <field name="assign_team_id"/>
+                                <field name="assign_user_id"/>
+                            </group>
+                            <group string="Actividad">
+                                <field name="create_activity"/>
+                                <field name="activity_type_id" invisible="not create_activity"/>
+                                <field name="activity_summary" invisible="not create_activity"/>
+                                <field name="activity_deadline_days" invisible="not create_activity"/>
+                            </group>
+                            <group string="Email">
+                                <field name="send_email"/>
+                                <field name="mail_template_id" invisible="not send_email"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>
